@@ -8,7 +8,7 @@ campaignTrail_temp.election_json = [
             "image_url": "https://file.garden/aV8MTnSmtyzzckGy/tct%20images/phantasystar.png",
             "winning_electoral_vote_number": 270,
             "advisor_url": "https://file.garden/aV8MTnSmtyzzckGy/tct%20images/tiny%20ass%20fuckin%20uhhhh%20advisor%20image%201988ps%20-%20Imgur.png",
-            "recommended_reading": "<h3>Writing</h3><p>Written by pabloni21.</p><h3>Coding</h3><p>Coded by pabloni21, using StrawberryMaster & Jet's tools.</p><p>Credit for Phantasy Star, Alis Landale, and the music used goes to SEGA.</p>",
+            "recommended_reading": "<h3>Sources</h3><p>sources go here</p>",
             "has_visits": 1,
             "no_electoral_majority_image": "https://www.jetsimon.com/public/static/images/2012-no-majority.jpg",
             "creator": "Dan Bryan",
@@ -96,8 +96,8 @@ campaignTrail_temp.candidate_json = [
             "secondary_color_hex": "#ffe6f7",
             "is_active": 1,
             "image_url": "https://www.giantbomb.com/a/uploads/original/0/4083/449100-picture_1.png",
-            "electoral_victory_message": "<font color='White'><h3>LANDALE RE-ELECTED</h3></font>",
-            "electoral_loss_message": "<div style='overflow-y:scroll;height:200px;padding-right:7px'><font color='White'><h3>REPUBLICANS VICTORIOUS</h3></font>",
+            "electoral_victory_message": "<h3>LANDALE RE-ELECTED</h3><p>you're not supposed to be here</p>",
+            "electoral_loss_message": "<div style='overflow-y:scroll;height:200px;padding-right:7px'><h3>REPUBLICANS VICTORIOUS</h3><p>you're not supposed to be here</p>",
             "no_electoral_majority_message": "<h3>No majority<h3><p>i got nothing dawg how did you get here</p>",
             "description_as_running_mate": "'",
             "candidate_score": 1,
@@ -345,3 +345,58 @@ applyTheme(theme);
 document.getElementById("inner_window_1").children[0].innerHTML = `<h3>Not long ago, in a land very close to home...</h3>`
 document.getElementById("inner_window_1").children[1].innerHTML = `<p>As the sun rises over 1989, the Republic stands at a major crossroads. The Reagan Administration draws to a close as its projects appear to continuously bear fruit; nevermind the clouds on the horizon. Abroad, the Soviet Union withers from the root upwards. America is more triumphant than ever before, and yet the United States in 1989 is a nation plagued by a deep malaise. Consumerist pleasure-seeking and rampant speculation can only take a bandaged heart so far. Extremists and demagogues plague the land, and millions of Americans live dejected and restless.</p><p>In the real world, the story of America in 1989 is still playing out today. We arguably never got past that national malaise; or, if we did in the 1990s, it was immediately superseded by the new millennium and the War on Terror. Extremists and demagogues still "plague the land," so to speak, and millions of Americans are still dejected and restless.</p><p>But this is not the real world. This is a fictional story—a fantasy, if you will—about an America that had perhaps a better chance than ours did. It's farfetched and silly, sure, but it is also earnest. This mod was written from the heart, about an era that deserves close examination and about characters which perhaps deserve a higher place in gaming history. And <i>The Campaign Trail</i> is nothing if not a game.</p><p>Without further ado, we hope you enjoy Phantasy Star 1992.</p>`;
 document.getElementById("inner_window_1").children[1].style.marginRight = `+40px`
+
+// === Overlay: create once and style it ===
+const OVERLAY_ID = "overlay-image-toggle";
+
+(function ensureOverlayAndStyles() {
+  // Inject style using a <style> tag (safer than innerHTML +=)
+  if (!document.getElementById("overlay-style-block")) {
+    const styleTag = document.createElement("style");
+    styleTag.id = "overlay-style-block";
+    styleTag.textContent = `
+      .overlay-image {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100vw;
+          height: 100vh;
+          object-fit: cover;
+          opacity: 0.4; /* Adjust transparency */
+          pointer-events: none; /* Elements below remain interactive */
+          z-index: 999;
+      }
+      .inner_inner_window h3 { font-size: 14px !important; font-weight: normal !important; }
+      form[name="question"] label { font-size: 14px !important; font-weight: normal !important; }
+      b { font-weight: normal !important; }
+    `;
+    document.head.appendChild(styleTag);
+  }
+
+  // Inject overlay image if it doesn't exist
+  if (!document.getElementById(OVERLAY_ID)) {
+    const overlayImage = document.createElement("img");
+    overlayImage.id = OVERLAY_ID;
+    overlayImage.src = "https://file.garden/aBFeR_WWax4tG4dU/crt1.png"; // your image
+    overlayImage.classList.add("overlay-image");
+    document.body.appendChild(overlayImage);
+  }
+})();
+
+// === Button: toggle overlay ON/OFF ===
+function toggleOverlay() {
+  const overlay = document.getElementById(OVERLAY_ID);
+  if (!overlay) return;
+
+  const isHidden = overlay.style.display === "none";
+  overlay.style.display = isHidden ? "block" : "none";
+  button.textContent = `CRT Overlay: ${isHidden ? "ON" : "OFF"}`;
+}
+
+// Reuse your footer location + button styling
+const footer = $(".footer")[0] || document.body; // fallback to body if needed
+var button = document.createElement("button");
+button.style.cssText = "font-weight: bold; height:19.49px; position: static; right: 770px; top: 0px;";
+button.textContent = "CRT Overlay: ON"; // initial state is visible
+footer.insertBefore(button, footer.firstChild);
+button.onclick = toggleOverlay;
