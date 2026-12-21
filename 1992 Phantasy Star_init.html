@@ -4,7 +4,7 @@ campaignTrail_temp.election_json = [
         "pk": 15,
         "fields": {
             "year": 1988,
-            "summary": "<p>There were no good candidates for 1988. Even Jesse Jackson didn't run. With basically everyone in the Democratic Party having bowed out, the DNC expected to nominate a no-name and let them perish on the field. What they did not expect was that no-name being a warrior from space.</p><p>Alis Landale is now the President of the United States, and she intends to wield her power justly and judiciously. Unbeknownst to everyone around her, she is wildly overqualified for her position. She has the opportunity to make history here, as long as she has the courage and the resolve. She has fought darkness before. Can she do it again?</p>",
+            "summary": "<p>The Union stands at a crossroads. To the right, extremists and con-men dominate the scene, preying on fear and rage to hawk snake oils to the people. To the left, a tyrant-slaying woman from outer space who casts fire from her hands and wears a sword of legendary power at her hip.</p><p>Alis Landale is now the President of the United States, and she intends to wield her power justly and judiciously. Unbeknownst to everyone around her, she is wildly overqualified for her position. She has the opportunity to make history here, as long as she has the courage and the resolve. She has fought darkness before. Can she do it again?</p>",
             "image_url": "https://file.garden/aV8MTnSmtyzzckGy/tct%20images/phantasystar.png",
             "winning_electoral_vote_number": 270,
             "advisor_url": "https://file.garden/aV8MTnSmtyzzckGy/tct%20images/tiny%20ass%20fuckin%20uhhhh%20advisor%20image%201988ps%20-%20Imgur.png",
@@ -30,7 +30,7 @@ campaignTrail_temp.temp_election_list = [
 
 RecReading = true;
 
-campaignTrail_temp.credits = "the 1992 Phantasy Star team. Full credits in Recommended Reading";
+campaignTrail_temp.credits = "the 1992 Phantasy Star team";
 
 campaignTrail_temp.global_parameter_json = [
     {
@@ -91,7 +91,7 @@ campaignTrail_temp.candidate_json = [
             "party": "Democratic",
             "state": "New York",
             "priority": 1,
-            "description": "<p>For someone with <b>Alis Landale</b>'s pedigree, the American Presidency may seem mundane. She has fought dragons, demons, ghouls, zombies, vampires and more in her life, and came out on top every time. With her friends at her side, she destroyed the evil Dark Falz, and she brought peace and freedom to her star system. And, finally, she reignited the light of hope in the United States.</p><p>Alis is a warrior, to be sure. But in her own estimation, her greatest weapon is not the sword of laconia at her hip; nor is it the voice with which she moves ocean-sized crowds. Her greatest weapon is her heart, the organ which drove her to take up arms for her brother and then to do so again for the downtrodden of a land not even her own. Many have asked of her, ''where does she get it?'' The answer is her heart.</p>",
+            "description": "<p>For someone with <b>Alis Landale</b>'s pedigree, the American Presidency may seem mundane. She has fought dragons, demons, ghouls, zombies, vampires and more in her life, and came out on top every time. With her friends at her side, she destroyed the evil Dark Falz, and she brought peace and freedom to her star system. And, finally, she reignited the light of hope in the United States.</p><p>Alis is a warrior, to be sure. But in her own estimation, her greatest weapon is not the sword of laconia at her hip; nor is it the voice with which she moves ocean-sized crowds. Her greatest weapon is her heart, the organ which drove her to take up arms for her brother and then to do so again for the downtrodden of a land not even her own. Her heart motivates her, empowers her, gives her life and imbues meaning into that life. Only time will tell, however, if it is enough to overcome darkness once more.</p>",
             "color_hex": "#8c005f",
             "secondary_color_hex": "#ffe6f7",
             "is_active": 1,
@@ -328,7 +328,9 @@ function applyTheme(theme) {
     document.head.appendChild(style);
 }
 
-corrr = "\n              <h2>WITH LIBERTY AND JUSTICE...</h2><font id=\"wittyquote\" size=\"4\"><em>...for all.</em></font>\n            ";
+quotes = ["Exclusively for the SEGA Master System", "Alright, way to get that crowd fired up.", "Progressivism... in SPAAAAACE!", "Barack Obama: It's good to see you!", "Check out SEGA AGES Phantasy Star on the Nintendo Switch! #notsponsored", "Follow your dreams!"]
+customquote = quotes[Math.floor((Math.random() * quotes.length))]
+corrr = `\n<h2>THE PHANTASY TRAIL</h2><font id='wittyquote' size='4' color='white'><em>`+customquote+`</em></font>`
 
 const theme = nct_stuff.themes[nct_stuff.selectedTheme];
 
@@ -366,9 +368,6 @@ const OVERLAY_ID = "overlay-image-toggle";
           pointer-events: none; /* Elements below remain interactive */
           z-index: 999;
       }
-      .inner_inner_window h3 { font-size: 14px !important; font-weight: normal !important; }
-      form[name="question"] label { font-size: 14px !important; font-weight: normal !important; }
-      b { font-weight: normal !important; }
     `;
     document.head.appendChild(styleTag);
   }
